@@ -41,7 +41,7 @@ This tutorial will go through the process of creating the `bottle_binner_tree` f
 
 This example can be run on a real robot; you simply need a robot with the capabilities defined in the task definition above. This natural transfer across machines and robots is one of the big strengths of using trees to detach behaviour from capability.
 
-## Writing the bottle binning tree from scratch.
+## Writing the bottle binning tree from scratch
 
 Here we go through three phases in creating powerful behaviour trees from scratch:
 
@@ -182,7 +182,7 @@ The **save** flag tells both leaves to save their results for the next leaf to g
 
 For this task, we don't want to save the list of detected bottles in last result, but instead save them to a key so they don't get overwritten when another leaf saves to "last result". We could hardcode the key name in the `DetectBottles()` class here, but then everyone who ever uses the detector leaf will have no control over where the data is saved. Instead, we will set the key name at the instance level in our task when we create our tree (i.e. call `DetectBottles(save_key=<MY_KEY_NAME>)` when instantiating the leaf in our tree).
 
-**Customising leaves with the `\*_fn` settings**
+**Customising leaves with the `*_fn` settings**
 
 Lastly, let's add some basic ROS-free leaves that print a detected objects list and pop (i.e. consume) an item from a list. We have already looked at input and output to a leaf, but these tasks will need us to adjust the processing part of the lifecycle; i.e. defining how a leaf gets a result from the input by providing a `result_fn` to the constructor. For the `ActionLeaf` and `ServiceLeaf` classes used above, their `result_fn` is already written for us which calls the Action Server / Service with the leaf input data and return the response as the leaf output data.
 
@@ -237,7 +237,7 @@ class PopFromList(Leaf):
 
 We now have all the leaves needed to complete this task. While this may have seemed a long process, remember that we have done this from scratch with no shared leaves available. As you create more re-usable leaves, implementing complex behaviours will become easier and easier.
 
-## 1. Creating re-usable behaviours with branches
+### 2. Creating re-usable behaviours with branches
 
 The behaviour of placing a bottle in the bin will be repeated many times in our task. Here's a perfect situation for declaring a sub-behaviour, or branch. Our branch will be a series of sequential items housed in a `Sequence` composite (see resources at bottom of page for details on `Sequence` composites):
 
@@ -262,7 +262,7 @@ In contrast, the key where the object pose is saved and method for extracting a 
 
 We could also group getting a synced RGB-D image, detecting an object, and printing the objects into a branch that lets you choose which detector you would like to use. But let's leave it at that for this example.
 
-## 3. Bringing it all together as a behaviour tree
+### 3. Bringing it all together as a behaviour tree
 
 Developing trees can be an art, an art which is explained by the suggested resources at the bottom of the page. Knowing about leaf status, composites, decorators, and blackboards is strongly recommended as a minimum for creating trees (the [py_trees](https://py-trees.readthedocs.io/en/release-0.6.x/demos.html) demo tutorials are great for this).
 
