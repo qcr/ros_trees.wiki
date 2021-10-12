@@ -2,18 +2,15 @@ This tutorial goes through creating a solution from scratch with [ROS Trees](htt
 
 ## The Task: Placing all visible bottles in the bin
 
-The task we would like to solve is placing visible bottles into a bin.
+The task we would like to solve is placing visible bottles into a bin. The task is defined as:
 
-The task is defined as:
-
-<emph>
 A tabletop manipulator needs to place all bottles in its visible workspace into the adjacent bin. The manipulator has the following ROS capabilities available for completing the task:
 
 - A ROS Service for getting a synced pair of RGB and depth images (service name: `/service/get_synced_rgbd`);
 - A ROS Service to detect bottles, returning a list of detected bottles (service name: `/service/detect_bottles`);
 - A ROS Action Server for actuating the gripper (action namespace: `/action/actuate_gripper`); and
 - ROS Action Servers to move the gripper to either a pose (available: `/action/move_gripper/pose`) and or named locaction `workspace` and `bin` (available: `/action/move_gripper/location`).
-  </emph>
+</emph>
 
 ## Resources for this tutorial
 
