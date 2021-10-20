@@ -1,4 +1,4 @@
 See below for our list of guides and tutorials:
 
-* [Getting started tutorial](./getting_started.md)
-* [Problem solving with trees guide](./problem_solving.md)
+* [Getting started tutorial](Getting Started)
+* [Problem solving with trees guide](Problem Solving)
